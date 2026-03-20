@@ -1,71 +1,46 @@
-# layout-manager README
+# Layout Manager
 
-This is the README for your extension "layout-manager". After writing up a brief description, we recommend including the following sections.
+Layout Manager captures the current VS Code window layout (editor groups, sidebar/panel visibility, relevant sizes) and automatically restores the preferred arrangement when the window size changes.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
-
-For example if there is an image subfolder under your extension project workspace:
-
-\!\[feature X\]\(images/feature-x.png\)
-
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+1. **Automatic layout capture** – observes layout-affecting events and stores snapshots per window-size bucket.
+2. **Automatic restore** – reapplies the closest matching snapshot when the window is resized.
+3. **Command palette hooks** (coming soon) – plan to expose manual capture/restore and cleanup commands for power users.
+4. **Structured logging** – emits messages through a dedicated output channel to help diagnose layout issues.
 
 ## Requirements
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+- Visual Studio Code `^1.110.0`
+- Node.js 18+ for development/build tasks (matches VS Code recommended LTS)
 
 ## Extension Settings
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+The extension contributes the following settings under `layout-manager`:
 
-For example:
-
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `layout-manager.enable` | boolean | `true` | Globally toggles all capture and restore behavior. |
+| `layout-manager.maxSnapshots` | integer (1–50) | `5` | Caps how many layout snapshots are remembered per window-size bucket. |
+| `layout-manager.logLevel` | enum (`info`, `warn`, `error`) | `info` | Controls the verbosity of the Layout Manager output channel. |
 
 ## Known Issues
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+- Layout restore precision is limited by the VS Code command surface; exact pixel-perfect panel sizing is not guaranteed.
+- Initial versions only log layout activity; user-facing commands will follow in later milestones of the roadmap.
 
 ## Release Notes
 
-Users appreciate release notes as you update your extension.
+### 0.0.1
 
-### 1.0.0
+- Initial scaffolding with logging foundation and configuration schema.
 
-Initial release of ...
+## Development
 
-### 1.0.1
+```bash
+npm install
+npm run watch
+# Press F5 in VS Code to launch the Extension Development Host
+```
 
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+Run `npm run lint` and `npm test` before publishing via `vsce package` once features stabilize.

@@ -17,7 +17,34 @@
         "command": "layout-manager.helloWorld",
         "title": "Hello World"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Layout Manager",
+      "properties": {
+        "layout-manager.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enables or disables all layout capture and restore features."
+        },
+        "layout-manager.maxSnapshots": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "default": 5,
+          "description": "Maximum number of layout snapshots retained per window size bucket."
+        },
+        "layout-manager.logLevel": {
+          "type": "string",
+          "enum": [
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "info",
+          "description": "Controls which log entries are written to the Layout Manager output channel."
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",

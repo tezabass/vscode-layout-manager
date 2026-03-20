@@ -1,26 +1,47 @@
-// The module 'vscode' contains the VS Code extensibility API
-// Import the module and reference it with the alias vscode in your code below
 import * as vscode from 'vscode';
+import { LayoutLogger, LogLevel } from './logger';
 
-// This method is called when your extension is activated
-// Your extension is activated the very first time the command is executed
-export function activate(context: vscode.ExtensionContext) {
+let logger: LayoutLogger | undefined;
 
-	// Use the console to output diagnostic information (console.log) and errors (console.error)
-	// This line of code will only be executed once when your extension is activated
-	console.log('Congratulations, your extension "layout-manager" is now active!');
+/**
+ * Called once VS Code activates the extension for the first time.
+ * Initializes logging and registers the base commands.
+ * @param context Extension context provided by VS Code.
+ */
+export function activate(context: vscode.ExtensionContext): void {
+	const config = vscode.workspace.getConfiguration('layout-manager');
+	const logLevel = resolveLogLevel(config.get<string>('logLevel', 'info'));
+	logger = new LayoutLogger('Layout Manager', logLevel);
+	context.subscriptions.push(logger);
 
-	// The command has been defined in the package.json file
-	// Now provide the implementation of the command with registerCommand
-	// The commandId parameter must match the command field in package.json
+	const enabled = config.get<boolean>('enable', true);
+
+	if (!enabled) {
+		logger.info('Layout Manager is disabled via configuration.');
+		return;
+	}
+
+	logger.info('Layout Manager extension activated.');
+
 	const disposable = vscode.commands.registerCommand('layout-manager.helloWorld', () => {
-		// The code you place here will be executed every time your command is executed
-		// Display a message box to the user
 		vscode.window.showInformationMessage('Hello World from Layout Manager!');
+		logger?.info('Hello World command executed.');
 	});
 
 	context.subscriptions.push(disposable);
 }
 
-// This method is called when your extension is deactivated
-export function deactivate() {}
+/**
+ * Invoked when VS Code unloads the extension.
+ */
+export function deactivate(): void {
+	logger?.info('Layout Manager extension deactivated.');
+	logger?.dispose();
+	logger = undefined;
+}
+
+function resolveLogLevel(value: string | undefined): LogLevel {
+	const allowed: LogLevel[] = ['info', 'warn', 'error'];
+	return allowed.includes(value as LogLevel) ? (value as LogLevel) : 'info';
+}
+
