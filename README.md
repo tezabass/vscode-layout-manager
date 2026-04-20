@@ -6,7 +6,10 @@ Layout Manager captures the current VS Code window layout (editor groups, sideba
 
 1. **Automatic layout capture** – observes layout-affecting events and stores snapshots per window-size bucket.
 2. **Automatic restore** – reapplies the closest matching snapshot when the window is resized.
-3. **Command palette hooks** (coming soon) – plan to expose manual capture/restore and cleanup commands for power users.
+3. **Manual commands** – capture, restore, or clear layouts via the Command Palette:
+   - `Layout Manager: Restore Layout` – restore the last saved layout for the current window configuration
+   - `Layout Manager: Capture Layout` – manually capture the current layout
+   - `Layout Manager: Clear All Layouts` – delete all saved layout snapshots
 4. **Structured logging** – emits messages through a dedicated output channel to help diagnose layout issues.
 
 ## Requirements
